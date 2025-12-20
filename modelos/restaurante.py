@@ -1,4 +1,5 @@
 from modelos.avaliacao import Avaliacao
+from modelos.cardapio.item_cardapio import ItemCardapio
 
 class Restaurante:
     restaurantes = []
@@ -7,6 +8,7 @@ class Restaurante:
         self._categoria = categoria
         self._ativo = False
         self._avalicao = []
+        self._cardapio = []
         Restaurante.restaurantes.append(self)
     
     def __str__(self):
@@ -47,3 +49,20 @@ class Restaurante:
         quant_avaliacoes = len(self._avalicao)
         media = round(soma_notas / quant_avaliacoes,2)
         return str(media)
+    
+    def adicionar_item_cardapio(self,item):
+        if isinstance(item,ItemCardapio):
+            self._cardapio.append(item)
+    
+    @property
+    def exibir_cardapio(self):
+        print(f'Cardapio do restaurante {self._nome}\n')
+        print(f'Pratos\n{"-" * 40}')
+        for indice, item in enumerate(self._cardapio,start=1):
+            if hasattr(item,'_descricao'):
+                mensagem = f'{indice}. {item._nome.ljust(20)} | Preco: {item.preco.ljust(10)} | Descricao: {item._descricao}'
+                print(mensagem)
+            else:
+                mensagem = f'{indice}. {item._nome.ljust(20)} | Preco: {item.preco.ljust(10)} | Tamanho: {item._tamanho}'
+                print(mensagem)
+        print(f'{"-" * 40}')
